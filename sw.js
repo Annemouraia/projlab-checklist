@@ -1,6 +1,6 @@
 // Service worker do Checklist de frota — Projlab
 // Rede primeiro (para pegar sempre a versão nova), cache como reserva offline.
-var CACHE = "checklist-projlab-v9";
+var CACHE = "checklist-projlab-v10";
 var ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
@@ -19,6 +19,8 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
+  // Banco de dados e CDN: sempre rede, nunca cache (dados de login/histórico).
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).then(function (resposta) {
       var copia = resposta.clone();
