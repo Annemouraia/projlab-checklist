@@ -1,6 +1,6 @@
 // Service worker do Checklist de frota — Projlab
 // Rede primeiro (para pegar sempre a versão nova), cache como reserva offline.
-var CACHE = "checklist-projlab-v10";
+var CACHE = "checklist-projlab-v11";
 var ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
